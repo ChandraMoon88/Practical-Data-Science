@@ -1,0 +1,26 @@
+[
+  {
+    "name":"Asha",
+    "city":"Delhi",
+    "score":80,
+    "attempts":1
+  },
+  {
+    "name":"Ravi",
+    "city":"Pune",
+    "score":70,
+    "attempts":2
+  },
+  {
+    "name":"Meera",
+    "city":"Delhi",
+    "score":95,
+    "attempts":1
+  },
+  {
+    "name":"Ravi",
+    "city":"Mumbai",
+    "score":60,
+    "attempts":3
+  }
+]
