@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 1 · Topic 1 — Installing and Running Python</title>
+<style>
+  :root{--bg:#0f1419;--card:#161d26;--ink:#e8eef4;--muted:#9fb0c3;--accent:#4da3ff;--good:#3fb97f;--bad:#ff6b6b;--warn:#ffb84d;--code:#0b0f14}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  main{max-width:920px;margin:0 auto;padding:24px 18px 80px}
+  .banner{background:linear-gradient(90deg,#123a63,#0f766e);border-radius:14px;padding:18px 20px;margin:14px 0 22px}
+  .banner strong{font-size:1.05rem} .banner .sub{color:#cfe6ff;margin-top:4px}
+  h1{font-size:1.9rem;margin:.2em 0} h2{color:var(--accent);margin-top:2em;border-bottom:1px solid #263241;padding-bottom:.25em}
+  h3{color:#bcd6f5} a{color:var(--accent)} .card{background:var(--card);border:1px solid #263241;border-radius:12px;padding:16px 18px;margin:14px 0}
+  table{border-collapse:collapse;width:100%;margin:12px 0} th,td{border:1px solid #2b3a4d;padding:8px 10px;vertical-align:top} th{background:#1c2735;text-align:left}
+  .codewrap{position:relative;margin:12px 0} pre{background:var(--code);border:1px solid #263241;border-radius:10px;padding:14px 16px;overflow:auto}
+  pre.output{border-left:4px solid var(--good)} pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+  .copybtn{position:absolute;top:8px;right:8px;background:#22344d;color:var(--ink);border:1px solid #365273;border-radius:8px;padding:5px 10px;cursor:pointer}
+  .copybtn:hover{background:#2c4563} .muted{color:var(--muted)} .warn{color:var(--warn)} .good{color:var(--good)}
+  .pill{display:inline-block;border:1px solid #365273;border-radius:999px;padding:2px 10px;margin:2px;font-size:.85rem;background:#182635}
+  button.action{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:9px 16px;cursor:pointer;font-size:1rem}
+  button.action:hover{filter:brightness(1.15)} input[type=text]{width:100%;padding:10px;border-radius:9px;border:1px solid #365273;background:#0b1220;color:var(--ink);font-size:1rem}
+  .pipeline{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0} .pipeline button{flex:1;min-width:130px}
+  .viz{background:#101826;border:1px solid #263241;border-radius:12px;padding:16px;margin:14px 0}
+  #pipeOut{font-family:ui-monospace,monospace;background:var(--code);border-radius:8px;padding:12px;min-height:64px;white-space:pre-wrap}
+  .quiz label{display:block;background:#182635;border:1px solid #2b3a4d;border-radius:9px;padding:9px 12px;margin:7px 0;cursor:pointer}
+  .feedback{min-height:1.4em;margin-top:8px} .ok{color:var(--good)} .no{color:var(--bad)}
+  .check{color:var(--good)} .toc a{display:inline-block;margin:2px 4px}
+  @media print{body{background:#fff;color:#000}.card,.viz{border-color:#bbb}pre{border-color:#bbb}}
+</style>
+</head>
+<body>
+<main>
+  <div class="banner">
+    <strong>Stage 1 of 21 · Topic 1 of 57: Installing and Running Python</strong>
+    <div class="sub">Done: — (this is the first topic) · Next: Topic 2 — Variables and naming</div>
+    <div class="sub">Stage 1 checklist: see §13 at the bottom of this page (57 topics, ticked off as we complete them).</div>
+  </div>
+
+  <h1>Topic 1 — Installing and Running Python</h1>
+  <p class="toc muted">Jump to:
+    <a href="#why">1 Why</a><a href="#intuition">2 Intuition</a><a href="#maths">3 Maths</a><a href="#code">4 Step-by-step code</a><a href="#library">5 Library version</a><a href="#reference">6 Complete reference</a><a href="#mistakes">7 Mistakes</a><a href="#case">8 Case study</a><a href="#story">9 Storytelling</a><a href="#exercises">10 Exercises + quiz</a><a href="#interview">11 Interview</a><a href="#cheat">12 Cheat sheet</a><a href="#checklist">13 Stage checklist</a><a href="#glossary">Glossary</a>
+  </p>
+
+  <h2 id="why">1. Why it matters</h2>
+  <p>Every data job — analysing a CSV, training a model, shipping an API — starts with <em>trusted Python execution</em>: knowing which interpreter runs, which version, and where its packages live. Real incidents trace back here: “works on my machine” bugs are usually two Pythons (e.g. <code>python</code> vs <code>python3</code>), a package installed into the wrong environment, or a script run by a different interpreter than the one you tested. Senior data scientists can diagnose <code>sys.executable</code>, <code>sys.version</code> and <code>pip --version</code> in seconds. This topic gives you that reflex from day one, including on this very device (two real Pythons are installed here and demonstrated below).</p>
+
+  <h2 id="intuition">2. Intuition</h2>
+  <div class="card">
+    <p><strong>Analogy — the kitchen and the recipe.</strong> Your <code>.py</code> file is a recipe (text instructions). <strong>CPython</strong> is the chef + kitchen: it reads the recipe, translates it into fast bytecode steps, and cooks (executes) them. The <strong>interpreter program</strong> (<code>python3</code>) is the chef you hired; <strong>packages</strong> (numpy, pandas…) are ingredient suppliers the chef can phone. Installing Python = hiring and registering the chef. Running a script = handing over one recipe. The REPL = asking the chef quick questions one line at a time and tasting immediately.</p>
+    <p><strong>Key terms, first use:</strong> <em>interpreter</em> — program that executes Python code; <em>REPL</em> — Read-Eval-Print-Loop interactive session; <em>bytecode</em> — compiled intermediate instructions (<code>.pyc</code> cache); <em>PATH</em> — list of folders your shell searches for commands; <em>version</em> <code>3.13.5</code> = major.minor.patch; <em>pip</em> — Python's package installer; <em>environment/venv</em> — isolated Python+packages (deep-dived in Topic 41).</p>
+  </div>
+  <div class="viz">
+    <h3>Interactive: how Python runs your code (click each stage)</h3>
+    <div class="pipeline">
+      <button class="action" onclick="pipe(0)">1 · You write code</button>
+      <button class="action" onclick="pipe(1)">2 · Parse</button>
+      <button class="action" onclick="pipe(2)">3 · Bytecode</button>
+      <button class="action" onclick="pipe(3)">4 · Execute</button>
+    </div>
+    <div id="pipeOut">Click a stage above.</div>
+    <h3>Try the REPL idea: type arithmetic, press Evaluate</h3>
+    <p class="muted">A tiny JavaScript calculator standing in for the REPL loop (numbers/operators only). The real thing: run <code>python3</code> with no arguments.</p>
+    <input type="text" id="replInput" value="7 * 6" aria-label="arithmetic expression">
+    <p><button class="action" onclick="evalRepl()">Evaluate</button></p>
+    <div id="replOut" class="muted">&gt;&gt;&gt; —</div>
+  </div>
+  <script>
+    var stages=[
+      "print(7 * 6)   <- this is source code: plain text in a .py file (or typed in the REPL)",
+      "Parser reads it -> Abstract Syntax Tree (AST): a tree of 'print a multiplication'.\nSyntax errors are caught HERE: e.g. print(7 * )  -> SyntaxError before anything runs.",
+      "Compiler -> bytecode (LOAD_CONST 7, LOAD_CONST 6, BINARY_MULTIPLY, PRINT...)\nCached as __pycache__/file.cpython-313.pyc so next run skips re-parsing unchanged files.",
+      "The interpreter VM executes bytecode step by step: pushes 7 and 6, multiplies -> 42, prints.\nThat printed 42 is OUTPUT — the loop finishes, ready for the next REPL line."
+    ];
+    function pipe(i){document.getElementById('pipeOut').textContent=stages[i];}
+    function evalRepl(){
+      var v=document.getElementById('replInput').value.trim();
+      var out=document.getElementById('replOut');
+      if(!/^[0-9+\-*/().%\s]+$/.test(v)){out.textContent='>>> only numbers and + - * / ( ) . % are allowed in this demo';return;}
+      try{out.textContent='>>> '+v+'\n'+String(Function('"use strict";return ('+v+')')());}
+      catch(e){out.textContent='>>> '+v+'\n'+e.name+': '+e.message;}
+    }
+  </script>
+
+  <h2 id="maths">3. Maths (small, but real)</h2>
+  <p><strong>Version numbers.</strong> <code>3.13.5</code> = <em>Major</em>.<em>Minor</em>.<em>Patch</em>: 3 = language generation (breaking changes live here), 13 = feature release, 5 = bugfix release. Rule: pin <code>=3.13.x</code> in projects; never assume <code>3.11</code> code behaves identically on <code>3.14</code> without testing.</p>
+  <p><strong>Floating point, worked by hand.</strong> Computers store decimals in binary. 0.1 in binary is repeating (like 1/3 in decimal), so it is rounded to the nearest representable binary fraction. Hence the classic demonstration you'll meet in Topic 3:</p>
+  <div class="codewrap"><pre><code>0.1 + 0.2
+# -> 0.30000000000000004   (not a bug in your code — binary rounding)</code></pre></div>
+  <p>Hand-worked check: 7 × 6 = 42 exactly (integers are exact in binary up to 2⁵³). And a storage estimate: a venv itself is mostly links/copies of the interpreter (~30 MB) <em>plus</em> each package (e.g. numpy wheel ≈ 18 MB, pandas ≈ 12 MB). Budget: interpreter 30 + numpy 18 + pandas 12 + scipy 40 ≈ <strong>100 MB</strong> for a typical DS stack — always check <code>df -h</code> / disk space before installing on constrained machines.</p>
+
+  <h2 id="code">4. Code built step by step</h2>
+  <h3>Step 1 — Which Python am I actually running?</h3>
+  <div class="codewrap"><pre><code>import sys          # sys = information about the interpreter itself
+import platform     # platform = info about the operating system/hardware
+
+print(sys.version.split()[0])   # first token = "3.14.11" style version
+print(sys.executable)           # full path of THIS interpreter binary — the #1 diagnostic
+print(platform.system())        # operating system name
+print(platform.machine())       # CPU architecture: arm64 / x86_64 ...</code></pre></div>
+  <pre class="output">3.14.11
+/data/data/com.termux/files/usr/bin/python3
+Android
+aarch64</pre>
+  <p class="muted">Real output from this device's Termux Python. Explanation: <code>sys.executable</code> answers “which chef?” — if a package import fails, this path tells you which kitchen you're in. The Debian venv Python (<code>/opt/dsvenv/bin/python</code>, version 3.13.5, Linux/aarch64) prints a different path/version — two chefs, same recipe book.</p>
+
+  <h3>Step 2 — The three ways to run code</h3>
+  <div class="codewrap"><pre><code># (a) REPL: interactive, line by line — run:  python3   then type:
+# >>> 7 * 6
+# 42
+# >>> 0.1 + 0.2
+# 0.30000000000000004
+# >>> exit()          # leave the REPL
+
+# (b) One-off command (-c): no file needed
+# shell:  python3 -c "print(7 * 6)"   ->  42
+
+# (c) Script file: write hello.py, then run it
+# hello.py:
+print("Hello from a script file")
+print(7 * 6)</code></pre></div>
+  <pre class="output">Hello from a script file
+42</pre>
+  <p class="muted">REPL = quick questions &amp; learning. <code>-c</code> = one-shot shell commands/CI checks. Script file = real work: version-controlled, rerunnable, shareable. Ending with the <em>combined</em> diagnostic script is Step 3.</p>
+
+  <h3>Step 3 — Combined: an environment audit script (`env_check.py`)</h3>
+  <div class="codewrap"><pre><code>"""Print everything needed to reproduce/debug this Python setup."""
+import sys
+import platform
+
+def main() -> None:
+    print("Python version :", sys.version.split()[0])
+    print("Executable     :", sys.executable)
+    print("Platform       :", platform.system(), platform.machine())
+    print("Prefix (home)  :", sys.prefix)
+    print("Max int digits :", sys.int_info)  # ints are arbitrary precision
+
+if __name__ == "__main__":   # only run when executed directly, not when imported
+    main()</code></pre></div>
+  <pre class="output">Python version : 3.14.11
+Executable     : /data/data/com.termux/files/usr/bin/python3
+Platform       : Android aarch64
+Prefix (home)  : /data/data/com.termux/files/usr</pre>
+  <p>Run it with <code>python3 env_check.py</code>. The <code>if __name__ == "__main__":</code> guard is idiomatic production style: modules stay importable without side effects.</p>
+
+  <h2 id="library">5. Library version — same thing, standard tooling</h2>
+  <table>
+    <tr><th>What</th><th>Standard command</th><th>Notes</th></tr>
+    <tr><td>Check versions</td><td><code>python3 --version</code> · <code>pip --version</code> (or <code>python3 -m pip --version</code>)</td><td><code>-m pip</code> guarantees pip belongs to <em>this</em> interpreter — prefer it.</td></tr>
+    <tr><td>Install Python</td><td>Debian/Ubuntu: <code>sudo apt install python3 python3-pip python3-venv</code> · macOS: <code>brew install python</code> · Windows: python.org installer (tick “Add to PATH”) or <code>py</code> launcher · Termux: <code>pkg install python</code></td><td>pyenv (macOS/Linux) for multiple versions side-by-side.</td></tr>
+    <tr><td>Run module as program</td><td><code>python3 -m pytest</code>, <code>python3 -m http.server</code></td><td>Current directory on <code>sys.path</code>; no `.py` needed.</td></tr>
+    <tr><td>Notebooks</td><td>Jupyter (<code>pip install notebook</code> → <code>jupyter notebook</code>) or Google Colab (no install)</td><td>Notebooks = cells of REPL-like code + saved output (Topic 46).</td></tr>
+  </table>
+  <p class="muted"><strong>From-scratch vs library:</strong> “from scratch” here is the interpreter itself; you now know the two interpreters on this device (Termux 3.14.11, Debian venv 3.13.5) and can prove which one ran any script. That diagnostic habit is the skill, not memorising installers.</p>
+
+  <h2 id="reference">6. Complete reference — every way to launch &amp; configure Python</h2>
+  <table>
+    <tr><th>Invocation</th><th>Meaning</th><th>When</th></tr>
+    <tr><td><code>python3</code> / <code>python</code> / <code>py</code> (Windows)</td><td>Start REPL</td><td>Quick experiments</td></tr>
+    <tr><td><code>python3 script.py args</code></td><td>Run file; args → <code>sys.argv</code></td><td>Real programs</td></tr>
+    <tr><td><code>python3 -c "code"</code></td><td>Run inline string</td><td>One-liners, CI smoke tests</td></tr>
+    <tr><td><code>python3 -m module</code></td><td>Run module as script</td><td><code>-m pip</code>, <code>-m pytest</code>, <code>-m venv</code></td></tr>
+    <tr><td><code>python3 -i script.py</code></td><td>Run, then stay in REPL with its namespace</td><td>Debugging/inspecting after a run</td></tr>
+    <tr><td><code>./script.py</code> (shebang <code>#!/usr/bin/env python3</code> + <code>chmod +x</code>)</td><td>Executable script</td><td>CLI tools</td></tr>
+    <tr><td><code>python3 -u</code></td><td>Unbuffered output</td><td>Logs/pipes appear immediately</td></tr>
+    <tr><td><code>python3 -B</code></td><td>Don't write <code>.pyc</code> bytecode</td><td>Read-only filesystems</td></tr>
+    <tr><td><code>python3 -W error</code></td><td>Warnings as errors</td><td>Strict CI</td></tr>
+    <tr><td><code>PYTHONPATH=/extra/dir python3 s.py</code></td><td>Extra import search path (env var)</td><td>Local packages (prefer proper installs)</td></tr>
+    <tr><td><code>PYTHONDONTWRITEBYTECODE=1</code></td><td>Env-var form of <code>-B</code></td><td>Containers</td></tr>
+    <tr><td><code>python3 --version</code> / <code>-V</code></td><td>Print version &amp; exit</td><td>Setup checks</td></tr>
+    <tr><td><code>exit()</code> / <code>quit()</code> / Ctrl-D</td><td>Leave REPL</td><td>—</td></tr>
+  </table>
+  <p class="muted">Exit codes: 0 = success, non-zero = error (scripts/CI rely on this). Config files: <code>PYTHONHOME</code> (rare), <code>sitecustomize.py</code>/<code>usercustomize.py</code> (auto-run startup hooks — know they exist, avoid abusing them).</p>
+
+  <h2 id="mistakes">7. Common mistakes, edge cases, expert habits</h2>
+  <div class="card">
+    <ul>
+      <li><strong><code>python: command not found</code></strong> (Linux/macOS) → use <code>python3</code>; Windows → tick “Add python.exe to PATH” during install, or use the <code>py</code> launcher.</li>
+      <li><strong>Wrong interpreter runs your script</strong> → print <code>sys.executable</code> at the top while debugging; always run with the full intended interpreter (<code>/opt/dsvenv/bin/python script.py</code>).</li>
+      <li><strong><code>pip</code> installs for a different Python</strong> → use <code>python3 -m pip</code> so pip and interpreter can never disagree.</li>
+      <li><strong>Running Python 2 tutorials</strong> → Python 2 is dead (EOL 2020); trust only Python 3 docs; <code>print</code> is a function, always.</li>
+      <li><strong>PATH edited blindly</strong> → every edit persists for future shells; verify with <code>which python3</code> (macOS/Linux) after changes.</li>
+      <li><strong>Script works in REPL, fails as file</strong> → indentation/unreported state: REPL keeps variables between lines; files run top-to-bottom once. Test the file, always.</li>
+      <li><strong>Performance:</strong> file runs avoid REPL overhead; <code>.pyc</code> caching speeds repeated imports; <code>-u</code> trades speed for live logs.</li>
+      <li><strong>Edge case — floats:</strong> <code>0.1+0.2 != 0.3</code> in binary; use <code>math.isclose</code> / <code>round(x, 10)</code> for comparisons (Topic 3/24).</li>
+    </ul>
+  </div>
+
+  <h2 id="case">8. Case study — “Can this cohort start the course?”</h2>
+  <p><strong>Brief:</strong> A training lead has 5 learners' machine reports and needs to know who can start Topic 2 today. <strong>Data:</strong> built-in dict (realistic stand-in for <code>env_check.py</code> output collected from each machine). <strong>Rule:</strong> ready = Python ≥ 3.11 and pip present.</p>
+  <div class="codewrap"><pre><code>learners = [
+    {"name": "Asha",  "python": "3.13.5",  "pip": True},
+    {"name": "Ravi",  "python": "3.9.18",  "pip": True},
+    {"name": "Meera", "python": "3.12.7",  "pip": False},
+    {"name": "John",  "python": "3.14.11", "pip": True},
+    {"name": "Priya", "python": "3.11.9",  "pip": True},
+]
+
+def ready(person) -> bool:
+    major_minor = tuple(int(x) for x in person["python"].split(".")[:2])
+    return major_minor >= (3, 11) and person["pip"]
+
+for p in learners:
+    print(f"{p['name']:<6} Python {p['python']:<8} pip={p['pip']!s:<5} -> {'READY' if ready(p) else 'NOT READY'}")</code></pre></div>
+  <pre class="output">Asha   Python 3.13.5   pip=True  -> READY
+Ravi   Python 3.9.18   pip=True  -> NOT READY
+Meera  Python 3.12.7   pip=False -> NOT READY
+John   Python 3.14.11  pip=True  -> READY
+Priya  Python 3.11.9   pip=True  -> READY</pre>
+  <p><strong>Reading it like a scientist:</strong> Ravi fails the version rule (3.9 &lt; 3.11); Meera passes version but fails pip — <code>True and False</code> is <code>False</code> (booleans deep-dived in Topic 5). Predict each line <em>before</em> running; any mismatch between prediction and output is your bug alarm — rerun, don't eyeball.</p>
+
+  <h2 id="story">9. Storytelling (from the case study)</h2>
+  <div class="card">
+    <p><strong>Headline:</strong> “3 of 5 learners can start today; 2 need a 15-minute setup fix.”</p>
+    <p><strong>Evidence:</strong> the READY table above (version + pip per learner) — one-glance evidence, no code shown to the manager.</p>
+    <p><strong>So what:</strong> Ravi (Python 3.9) would hit syntax errors in Topic 5+; Meera can't install pandas/numpy until pip exists.</p>
+    <p><strong>Recommendation:</strong> send Ravi the <code>pyenv</code>/installer link, Meera <code>python3 -m ensurepip</code>; re-run <code>env_check.py</code> and attach output in the course channel.</p>
+    <p><strong>To a non-technical manager:</strong> “Think of Python as the engine and pip as the parts shop. Two cars need a quick service before the trip — one engine is too old, one shop is closed. Fifteen minutes each, zero risk to the schedule.”</p>
+  </div>
+
+  <h2 id="exercises">10. Exercises, mini-quiz &amp; spaced revision</h2>
+  <h3>Exercises (answer in chat — I wait before Topic 2)</h3>
+  <ol>
+    <li><strong>Easy:</strong> In the REPL, evaluate <code>2 ** 10</code>, <code>7 / 2</code>, <code>7 // 2</code>, <code>7 % 2</code>. Record each result.</li>
+    <li><strong>Easy–medium:</strong> Run <code>python3 -c "import sys; print(sys.executable)"</code> and paste the path. Which interpreter is it?</li>
+    <li><strong>Medium:</strong> Write <code>check.py</code> that prints your version + executable and whether version ≥ 3.11. Run it as a file <em>and</em> via <code>-c</code> copy — any difference?</li>
+    <li><strong>Hard:</strong> Explain why <code>0.1 + 0.2 == 0.3</code> is <code>False</code>, and fix the comparison two different ways.</li>
+    <li><strong>Hardest:</strong> Fix the case-study <code>ready()</code> logic bug-spotting: predict Meera's line <em>before</em> running, then run and reconcile.</li>
+  </ol>
+  <h3>Mini-quiz (interactive — immediate feedback)</h3>
+  <div class="card quiz" id="quiz">
+    <p><strong>Q1.</strong> On Linux/macOS the standard command is… <label><input type="radio" name="q1" value="a"> python2</label><label><input type="radio" name="q1" value="b"> python3</label><label><input type="radio" name="q1" value="c"> py</label></p>
+    <p><strong>Q2.</strong> <code>sys.executable</code> tells you… <label><input type="radio" name="q2" value="a"> the OS version</label><label><input type="radio" name="q2" value="b"> which interpreter binary is running</label><label><input type="radio" name="q2" value="c"> disk space</label></p>
+    <p><strong>Q3.</strong> Safest pip invocation? <label><input type="radio" name="q3" value="a"> pip install …</label><label><input type="radio" name="q3" value="b"> python3 -m pip install …</label><label><input type="radio" name="q3" value="c"> easy_install …</label></p>
+    <p><strong>Q4.</strong> <code>print(7 // 2)</code> prints… <label><input type="radio" name="q4" value="a"> 3.5</label><label><input type="radio" name="q4" value="b"> 3</label><label><input type="radio" name="q4" value="c"> 4</label></p>
+    <p><strong>Q5.</strong> Version <code>3.13.5</code>: the “13” is the… <label><input type="radio" name="q5" value="a"> patch</label><label><input type="radio" name="q5" value="b"> major</label><label><input type="radio" name="q5" value="c"> minor (feature) release</label></p>
+    <p><button class="action" onclick="gradeQuiz()">Check quiz</button></p>
+    <div class="feedback" id="quizOut"></div>
+  </div>
+  <script>
+    var ans={q1:'b',q2:'b',q3:'b',q4:'b',q5:'c'};
+    var why={q1:'python3 on Linux/macOS; `py` is the Windows launcher.',q2:'sys.executable = path of the running interpreter binary.',q3:'python3 -m pip binds pip to that exact interpreter.',q4:'// is floor division: 7//2 = 3 (discards remainder).',q5:'MAJOR.minor.patch — 13 is the minor/feature release.'};
+    function gradeQuiz(){
+      var score=0,out='';
+      for(var q in ans){
+        var sel=document.querySelector('input[name='+q+']:checked');
+        var ok=sel&&sel.value===ans[q]; if(ok)score++;
+        out+='<div class="'+(ok?'ok':'no')+'">'+q.toUpperCase()+' — '+(ok?'correct':'not quite')+'. '+why[q]+'</div>';
+      }
+      document.getElementById('quizOut').innerHTML='<strong>Score: '+score+' / 5</strong>'+out;
+    }
+  </script>
+  <p class="muted">Spaced revision (from earlier stages): none yet — this is Topic 1. From Topic 2 onward each quiz adds 3 questions revisiting earlier topics.</p>
+
+  <h2 id="interview">11. Interview angle</h2>
+  <div class="card">
+    <p><strong>Q1: “Python is installed but <code>python</code> fails, <code>python3</code> works. Why, and how do you debug?”</strong><br><em>Model answer:</em> Linux/macOS ship the command as <code>python3</code> (the old <code>python</code> pointed to Python 2 or nothing). Debug: <code>which python3</code>, <code>python3 --version</code>, check PATH, and standardise on <code>python3</code> / venvs so scripts use <code>#!/usr/bin/env python3</code>.</p>
+    <p><strong>Q2: “How do you make sure the right packages are installed for the interpreter running your script?”</strong><br><em>Model answer:</em> Use <code>python -m pip</code> (binds pip to that interpreter), print <code>sys.executable</code> when installs “disappear”, and use virtualenvs per project so environments never cross-contaminate.</p>
+  </div>
+
+  <h2 id="cheat">12. Summary cheat sheet</h2>
+  <table>
+    <tr><th>Need</th><th>Command</th></tr>
+    <tr><td>Version</td><td><code>python3 --version</code></td></tr>
+    <tr><td>Which interpreter?</td><td><code>python3 -c "import sys; print(sys.executable)"</code></td></tr>
+    <tr><td>REPL</td><td><code>python3</code> → <code>exit()</code></td></tr>
+    <tr><td>Run file / one-liner / module</td><td><code>python3 s.py</code> · <code>python3 -c "…" </code> · <code>python3 -m pip …</code></td></tr>
+    <tr><td>Install Python</td><td>apt / brew / python.org (PATH tick) / pyenv / <code>pkg install python</code> (Termux)</td></tr>
+    <tr><td>Float trap</td><td><code>0.1+0.2 ≠ 0.3</code> → <code>math.isclose</code></td></tr>
+  </table>
+
+  <h2 id="glossary">Glossary (Stage 1, growing)</h2>
+  <div class="card"><strong>Interpreter</strong> — program executing Python. · <strong>REPL</strong> — interactive Read-Eval-Print-Loop. · <strong>Bytecode</strong> — compiled form cached in <code>__pycache__</code>. · <strong>PATH</strong> — folders searched for commands. · <strong>pip</strong> — package installer. · <strong>venv</strong> — isolated environment (Topic 41). · <strong>sys.executable</strong> — path of running interpreter.</div>
+
+  <h2 id="checklist">13. Stage 1 checklist (57 topics — ticked as completed)</h2>
+  <div class="card"><ol>
+    <li><span class="check">☑</span> <strong>Installing and running Python</strong> ← you are here</li>
+    <li>☐ Variables and naming</li><li>☐ Numbers and operators</li><li>☐ Strings (methods, slicing, f-strings, formatting)</li>
+    <li>☐ Booleans and comparisons</li><li>☐ Input/output</li><li>☐ Lists</li><li>☐ Tuples</li><li>☐ Sets</li><li>☐ Dictionaries</li>
+    <li>☐ Nested structures</li><li>☐ Comprehensions (list/dict/set/generator)</li><li>☐ Conditionals</li><li>☐ For and while loops</li>
+    <li>☐ Break / continue / pass</li><li>☐ Functions (args, defaults, *args, **kwargs, return)</li><li>☐ Scope</li><li>☐ Lambda</li>
+    <li>☐ map / filter / reduce</li><li>☐ Sorting</li><li>☐ Iterators and generators</li><li>☐ Modules and packages</li>
+    <li>☐ Built-ins</li><li>☐ Standard library: math &amp; random</li><li>☐ Standard library: datetime</li>
+    <li>☐ Standard library: collections, itertools, functools</li><li>☐ Standard library: os &amp; pathlib</li>
+    <li>☐ Standard library: json &amp; csv</li><li>☐ Standard library: re</li><li>☐ Standard library: logging</li>
+    <li>☐ File handling</li><li>☐ Exceptions</li><li>☐ Debugging</li><li>☐ Classes and objects</li><li>☐ Inheritance</li>
+    <li>☐ Dunder methods</li><li>☐ Dataclasses</li><li>☐ Decorators</li><li>☐ Context managers</li><li>☐ Type hints</li>
+    <li>☐ Virtual environments and pip</li><li>☐ pytest</li><li>☐ PEP 8 and docstrings</li><li>☐ Linux/shell</li>
+    <li>☐ Git and GitHub</li><li>☐ Jupyter and Colab</li><li>☐ DSA: Big-O and complexity</li><li>☐ DSA: searching and sorting algorithms</li>
+    <li>☐ DSA: recursion</li><li>☐ DSA: stacks and queues</li><li>☐ DSA: linked lists</li><li>☐ DSA: trees</li><li>☐ DSA: graphs</li>
+    <li>☐ DSA: hash tables</li><li>☐ Excel: formulas</li><li>☐ Excel: pivot tables and charts</li><li>☐ Excel: lookups</li>
+  </ol>
+  <p class="muted">Added beyond the minimum list: generator comprehensions (folded into Topic 12), separator of stdlib into 7 teachable topics (24–30), DSA split into 8 topics (47–54), and Excel split into 3 (55–57) — so nothing is merged or skipped. Stage ends with a mini-project + self-assessment after Topic 57.</p>
+  </div>
+  <p class="muted">Artifact: <code>stage01_foundations/01_installing_and_running_python.html</code> · Python itself runs in code execution here (Termux 3.14.11 / Debian venv 3.13.5) or Google Colab with the same snippets.</p>
+</main>
+</body>
+</html>
